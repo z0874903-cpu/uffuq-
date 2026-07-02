@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ufuq Aljamal Almutaqadimah | أفق الجمال المتقدمة</title>
+    
+    <!-- Fonts: Plus Jakarta Sans for English, Tajawal for Arabic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+   <style>
+    :root {
+        /* New Color Scheme: Deep Royal Blue + Emerald + Gold */
+        --primary-dark: #0f1b3d;
+        --secondary-dark: #1e3a8a;
+        --accent-gold: #d4af37;
+        --accent-gold-light: #f4d03f;
+        --emerald: #059669;
+        --emerald-light: #10b981;
+        --text-light: #ffffff;
+        --text-muted: #94a3b8;
+        --bg-light: #f0f4f8;
+        --bg-white: #ffffff;
+        --border-color: rgba(212, 175, 55, 0.4);
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: 'Plus Jakarta Sans', 'Tajawal', sans-serif;
+        background-color: var(--bg-light);
+        color: var(--primary-dark);
+        line-height: 1.6;
+        overflow-x: hidden;
+        transition: var(--transition);
+    }
+
+    /* RTL Support */
+    html[dir="rtl"] body {
+        font-family: 'Tajawal', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    html[dir="rtl"] .nav-container {
+        flex-direction: row-reverse;
+    }
+
+    html[dir="rtl"] .nav-links {
+        flex-direction: row-reverse;
+    }
+
+    html[dir="rtl"] .hero-content {
+        direction: rtl;
+    }
+
+    html[dir="rtl"] .hero-text {
+        text-align: right;
+    }
+
+    html[dir="rtl"] .hero-stats {
+        flex-direction: row-reverse;
+    }
+
+    html[dir="rtl"] .services-grid {
+        direction: rtl;
+    }
+
+    html[dir="rtl"] .about-content {
+        direction: rtl;
+    }
+
+    html[dir="rtl"] .about-text {
+        text-align: right;
+    }
+
+    html[dir="rtl"] .features-list li {
+        flex-direction: row-reverse;
+    }
+
+    html[dir="rtl"] .contact-content {
+        direction: rtl;
+    }
+
+    html[dir="rtl"] .contact-info {
+        text-align: right;
+    }
+
+    html[dir="rtl"] .contact-item {
+        flex-direction: row-reverse;
+    }
+
+    html[dir="rtl"] .footer-content {
+        direction: rtl;
+    }
+
+    html[dir="rtl"] .cta-buttons {
+        flex-direction: row-reverse;
+        justify-content: flex-start;
+    }
+
+    html[dir="rtl"] .section-header h2::after {
+        left: auto;
+        right: 50%;
+        transform: translateX(50%);
+    }
+
+    html[dir="rtl"] .form-row {
+        flex-direction: row-reverse;
+    }
+
+    html[dir="rtl"] .submit-btn {
+        flex-direction: row-reverse;
+    }
+
+    html[dir="rtl"] .social-links {
+        flex-direction: row-reverse;
+    }
+
+    /* Language Toggle */
+    .lang-toggle {
+        background: rgba(255,255,255,0.1);
+        border: 1px solid var(--border-color);
+        color: var(--text-light);
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        cursor: pointer;
+        font-family: inherit;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: var(--transition);
+        margin-left: 1rem;
+    }
+
+    html[dir="rtl"] .lang-toggle {
+        margin-left: 0;
+        margin-right: 1rem;
+    }
+
+    .lang-toggle:hover {
+        background: var(--accent-gold);
+        color: var(--primary-dark);
+        transform: translateY(-2px);
+    }
+
+    .lang-toggle i {
+        font-size: 0.9rem;
+    }
+
+    /* Navigation */
+    nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+        background: rgba(15, 27, 61, 0.98);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border-color);
+        transition: var(--transition);
+    }
+
+    .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: var(--text-light);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+    }
+
+    .logo-img {
+        height: 100px;
+        width: auto;
+        border-radius: 8px;
+        object-fit: contain;
+        transition: var(--transition);
+         background: transparent;
+    border-radius: 0;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+    }
+
+    .logo span {
+        color: var(--accent-gold);
+    }
+
+    .logo:hover .logo-img {
+        transform: scale(1.05);
+        filter: brightness(1.1);
+    }
+
+    /* RTL adjustments for logo */
+    html[dir="rtl"] .logo {
+        flex-direction: row-reverse;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 2.5rem;
+        list-style: none;
+        align-items: center;
+    }
+
+    .nav-links a {
+        color: var(--text-light);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.95rem;
+        position: relative;
+        transition: var(--transition);
+    }
+
+    .nav-links a::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--accent-gold);
+        transition: var(--transition);
+    }
+
+    html[dir="rtl"] .nav-links a::after {
+        left: auto;
+        right: 0;
+    }
+
+    .nav-links a:hover::after {
+        width: 100%;
+    }
+
+    .nav-links a:hover {
+        color: var(--accent-gold);
+    }
+
+    .mobile-menu {
+        display: none;
+        color: var(--text-light);
+        font-size: 1.5rem;
+        cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+        min-height: 100vh;
+        background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary-dark) 50%, #064e3b 100%);
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        padding-top: 80px;
+    }
+
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -10%;
+        width: 800px;
+        height: 800px;
+        background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+        animation: pulse 4s ease-in-out infinite;
+    }
+
+    html[dir="rtl"] .hero::before {
+        right: auto;
+        left: -10%;
+    }
+
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); opacity: 0.5; }
+        50% { transform: scale(1.1); opacity: 0.8; }
+    }
+
+    .hero-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+    }
+
+    .hero-text h1 {
+        font-size: 3rem;
+        font-weight: 800;
+        color: var(--text-light);
+        line-height: 1.3;
+        margin-bottom: 1.5rem;
+    }
+
+    .hero-text h1 span {
+        color: var(--accent-gold);
+        display: block;
+    }
+
+    .hero-text p {
+        font-size: 1.2rem;
+        color: rgba(255,255,255,0.8);
+        margin-bottom: 2rem;
+        line-height: 1.8;
+    }
+
+    .hero-stats {
+        display: flex;
+        gap: 3rem;
+        margin-top: 3rem;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .stat-item h3 {
+        font-size: 2.5rem;
+        color: var(--accent-gold);
+        font-weight: 800;
+    }
+
+    .stat-item p {
+        color: rgba(255,255,255,0.7);
+        font-size: 0.9rem;
+        margin-top: 0.25rem;
+    }
+
+    .hero-visual {
+        position: relative;
+        height: 500px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .floating-card {
+        position: absolute;
+        background: rgba(255,255,255,0.08);
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--border-color);
+        border-radius: 20px;
+        padding: 1.5rem;
+        color: var(--text-light);
+        animation: float 6s ease-in-out infinite;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        min-width: 160px;
+        text-align: center;
+    }
+
+    .floating-card:nth-child(1) {
+        top: 10%;
+        right: 10%;
+        animation-delay: 0s;
+    }
+
+    .floating-card:nth-child(2) {
+        bottom: 20%;
+        left: 0;
+        animation-delay: 2s;
+    }
+
+    .floating-card:nth-child(3) {
+        top: 50%;
+        right: 0;
+        animation-delay: 4s;
+    }
+
+    html[dir="rtl"] .floating-card:nth-child(1) {
+        right: auto;
+        left: 10%;
+    }
+
+    html[dir="rtl"] .floating-card:nth-child(2) {
+        left: auto;
+        right: 0;
+    }
+
+    html[dir="rtl"] .floating-card:nth-child(3) {
+        right: auto;
+        left: 0;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+    }
+
+    .floating-card i {
+        font-size: 2rem;
+        color: var(--accent-gold);
+        margin-bottom: 0.5rem;
+    }
+
+    .floating-card h4 {
+        font-size: 0.95rem;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+    }
+
+    .floating-card p {
+        font-size: 0.8rem;
+        color: rgba(255,255,255,0.7);
+        margin: 0;
+    }
+
+    .cta-buttons {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2rem;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+        color: var(--primary-dark);
+        padding: 1rem 2.5rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 800;
+        transition: var(--transition);
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        cursor: pointer;
+        font-size: 1rem;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+    }
+
+    .btn-secondary {
+        background: transparent;
+        color: var(--text-light);
+        padding: 1rem 2.5rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        border: 2px solid rgba(255,255,255,0.4);
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        cursor: pointer;
+        font-size: 1rem;
+    }
+
+    .btn-secondary:hover {
+        border-color: var(--accent-gold);
+        color: var(--accent-gold);
+        background: rgba(212, 175, 55, 0.1);
+    }
+
+    /* Section Styling */
+    section {
+        padding: 6rem 2rem;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .section-header {
+        text-align: center;
+        margin-bottom: 4rem;
+    }
+
+    .section-header h2 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--primary-dark);
+        margin-bottom: 1rem;
+        position: relative;
+        display: inline-block;
+    }
+
+    .section-header h2::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 4px;
+        background: linear-gradient(90deg, var(--accent-gold), var(--emerald));
+        border-radius: 2px;
+    }
+
+    .section-header p {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        max-width: 600px;
+        margin: 1.5rem auto 0;
+    }
+
+    /* Services Section */
+    .services {
+        background: var(--bg-light);
+    }
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+    }
+
+    .service-card {
+        background: white;
+        border-radius: 20px;
+        padding: 2.5rem;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .service-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, var(--accent-gold), var(--emerald));
+        transform: scaleX(0);
+        transition: var(--transition);
+    }
+
+    .service-card:hover::before {
+        transform: scaleX(1);
+    }
+
+    .service-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    .service-icon {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, var(--primary-dark), var(--emerald));
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+        font-size: 1.8rem;
+        color: var(--accent-gold);
+        transition: var(--transition);
+    }
+
+    .service-card:hover .service-icon {
+        transform: rotate(-5deg) scale(1.1);
+        background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+        color: var(--primary-dark);
+    }
+
+    .service-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: var(--primary-dark);
+        font-weight: 800;
+    }
+
+    .service-card p {
+        color: var(--text-muted);
+        margin-bottom: 1.5rem;
+        line-height: 1.8;
+    }
+
+    .price-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(5, 150, 105, 0.1));
+        color: var(--primary-dark);
+        padding: 0.75rem 1.5rem;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        border: 2px solid var(--border-color);
+        transition: var(--transition);
+    }
+
+    .price-tag i {
+        color: var(--emerald);
+    }
+
+    .service-card:hover .price-tag {
+        border-color: var(--emerald);
+        transform: scale(1.05);
+    }
+
+    /* About Section */
+    .about {
+        background: var(--primary-dark);
+        color: var(--text-light);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .about::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('data:image/svg+xml,<svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><g fill="none" fill-rule="evenodd"><g fill="%23ffffff" fill-opacity="0.03"><path d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/></g></g></svg>');
+        opacity: 0.5;
+    }
+
+    .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5rem;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+    }
+
+    .about-text h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1.5rem;
+        font-weight: 800;
+        line-height: 1.3;
+    }
+
+    .about-text h2 span {
+        color: var(--accent-gold);
+    }
+
+    .about-text p {
+        color: rgba(255,255,255,0.8);
+        margin-bottom: 1.5rem;
+        font-size: 1.1rem;
+        line-height: 1.8;
+    }
+
+    .features-list {
+        list-style: none;
+        margin-top: 2rem;
+    }
+
+    .features-list li {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        color: var(--text-light);
+        font-weight: 500;
+    }
+
+    .features-list i {
+        color: var(--emerald);
+        font-size: 1.2rem;
+        width: 24px;
+    }
+
+    .about-image {
+        position: relative;
+    }
+
+    .about-image-frame {
+        background: linear-gradient(135deg, var(--secondary-dark), var(--primary-dark));
+        border: 2px solid var(--border-color);
+        border-radius: 20px;
+        padding: 2rem;
+        position: relative;
+        z-index: 1;
+    }
+
+    .experience-badge {
+        position: absolute;
+        bottom: -20px;
+        left: -20px;
+        background: linear-gradient(135deg, var(--emerald), var(--emerald-light));
+        color: white;
+        padding: 1.5rem;
+        border-radius: 15px;
+        text-align: center;
+        font-weight: 800;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        z-index: 2;
+        border: 2px solid var(--accent-gold);
+    }
+
+    html[dir="rtl"] .experience-badge {
+        left: auto;
+        right: -20px;
+    }
+
+    .experience-badge .years {
+        font-size: 2.5rem;
+        display: block;
+        line-height: 1;
+        color: var(--accent-gold);
+    }
+
+    .experience-badge .text {
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+    /* Contact Section */
+    .contact {
+        background: var(--bg-light);
+    }
+
+    .contact-content {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+        gap: 5rem;
+    }
+
+    .contact-info h3 {
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+        color: var(--primary-dark);
+        font-weight: 800;
+    }
+
+    .contact-info > p {
+        color: var(--text-muted);
+        margin-bottom: 2rem;
+        font-size: 1.1rem;
+    }
+
+    .contact-details {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .contact-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .contact-item i {
+        width: 50px;
+        height: 50px;
+        background: white;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--emerald);
+        font-size: 1.2rem;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        flex-shrink: 0;
+        border: 1px solid rgba(5, 150, 105, 0.2);
+    }
+
+    .contact-item div h4 {
+        color: var(--primary-dark);
+        margin-bottom: 0.25rem;
+        font-weight: 700;
+    }
+
+    .contact-item div p {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+    }
+
+    .whatsapp-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: #25D366;
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 700;
+        margin-top: 1rem;
+        transition: var(--transition);
+        border: 2px solid #25D366;
+    }
+
+    .whatsapp-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+    }
+
+    .contact-form {
+        background: white;
+        padding: 3rem;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+        border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: var(--primary-dark);
+        font-weight: 700;
+        font-size: 0.9rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+        width: 100%;
+        padding: 1rem;
+        border: 2px solid #e2e8f0;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 1rem;
+        transition: var(--transition);
+        background: #f8fafc;
+    }
+
+    html[dir="rtl"] .form-group input,
+    html[dir="rtl"] .form-group textarea,
+    html[dir="rtl"] .form-group select {
+        text-align: right;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+        outline: none;
+        border-color: var(--emerald);
+        background: white;
+        box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+    }
+
+    .form-group textarea {
+        resize: vertical;
+        min-height: 120px;
+    }
+
+    .submit-btn {
+        width: 100%;
+        background: linear-gradient(135deg, var(--primary-dark), var(--emerald));
+        color: white;
+        padding: 1rem;
+        border: none;
+        border-radius: 10px;
+        font-size: 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(5, 150, 105, 0.3);
+    }
+
+    .submit-btn:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    /* Success Message */
+    .success-message {
+        display: none;
+        background: linear-gradient(135deg, var(--emerald), var(--emerald-light));
+        color: white;
+        padding: 1.5rem;
+        border-radius: 10px;
+        margin-top: 1rem;
+        text-align: center;
+        font-weight: 600;
+        animation: slideIn 0.5s ease;
+    }
+
+    @keyframes slideIn {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Footer */
+    footer {
+        background: var(--primary-dark);
+        color: var(--text-light);
+        padding: 4rem 2rem 2rem;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 4rem;
+        margin-bottom: 3rem;
+    }
+
+    .footer-brand h3 {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+        font-weight: 800;
+    }
+
+    .footer-brand h3 span {
+        color: var(--accent-gold);
+    }
+
+    .footer-brand p {
+        color: rgba(255,255,255,0.7);
+        line-height: 1.8;
+        margin-bottom: 1.5rem;
+    }
+
+    .social-links {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .social-links a {
+        width: 40px;
+        height: 40px;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid var(--border-color);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-light);
+        transition: var(--transition);
+        text-decoration: none;
+    }
+
+    .social-links a:hover {
+        background: var(--emerald);
+        color: white;
+        border-color: var(--emerald);
+        transform: translateY(-3px);
+    }
+
+    .footer-column h4 {
+        color: var(--accent-gold);
+        margin-bottom: 1.5rem;
+        font-weight: 800;
+        font-size: 1.1rem;
+    }
+
+    .footer-column ul {
+        list-style: none;
+    }
+
+    .footer-column ul li {
+        margin-bottom: 0.75rem;
+    }
+
+    .footer-column ul li a {
+        color: rgba(255,255,255,0.7);
+        text-decoration: none;
+        transition: var(--transition);
+        font-size: 0.95rem;
+        display: inline-block;
+    }
+
+    .footer-column ul li a:hover {
+        color: var(--accent-gold);
+        padding-left: 5px;
+    }
+
+    html[dir="rtl"] .footer-column ul li a:hover {
+        padding-left: 0;
+        padding-right: 5px;
+    }
+
+    .footer-bottom {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        text-align: center;
+        color: rgba(255,255,255,0.6);
+        font-size: 0.9rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 968px) {
+        .hero-content {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+
+        html[dir="rtl"] .hero-text {
+            text-align: center;
+        }
+
+        .hero-text h1 {
+            font-size: 2.2rem;
+        }
+
+        .hero-stats {
+            justify-content: center;
+        }
+
+        html[dir="rtl"] .hero-stats {
+            flex-direction: row;
+        }
+
+        .hero-visual {
+            display: none;
+        }
+
+        .about-content,
+        .contact-content {
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+
+        .footer-content {
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .nav-links {
+            display: none;
+        }
+
+        .mobile-menu {
+            display: block;
+        }
+
+        .lang-toggle {
+            margin-left: auto;
+            margin-right: 1rem;
+        }
+
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+        
+        /* Tablet logo adjustments - bigger image, smaller text */
+        .logo {
+            font-size: 1.1rem;
+            gap: 0.5rem;
+        }
+        
+        .logo-img {
+            height: 48px;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .services-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .footer-content {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+
+        html[dir="rtl"] .footer-content {
+            direction: rtl;
+        }
+
+        .social-links {
+            justify-content: center;
+        }
+
+        .hero-text h1 {
+            font-size: 1.8rem;
+        }
+
+        .cta-buttons {
+            flex-direction: column;
+        }
+
+        html[dir="rtl"] .cta-buttons {
+            align-items: stretch;
+        }
+
+        .experience-badge {
+            position: relative;
+            bottom: auto;
+            left: auto;
+            right: auto;
+            margin: 2rem auto 0;
+            display: inline-block;
+        }
+
+        .contact-form {
+            padding: 2rem 1.5rem;
+        }
+        
+        /* Mobile logo adjustments - bigger image, smaller text */
+        .logo {
+            font-size: 0.95rem;
+            gap: 0.4rem;
+        }
+        
+        .logo-img {
+            height: 42px;
+            border-radius: 6px;
+        }
+    }
+
+    /* Scroll animations */
+    .fade-up {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Loading animation for language switch */
+    .lang-transition {
+        animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Spinner for form submission */
+    .spinner {
+        display: none;
+        width: 20px;
+        height: 20px;
+        border: 2px solid rgba(255,255,255,0.3);
+        border-radius: 50%;
+        border-top-color: white;
+        animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+
+    .submit-btn.loading .spinner {
+        display: inline-block;
+    }
+
+    .submit-btn.loading .btn-text {
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                 <img src="images/logo.png" alt="Ufuq Aljamal Almutaqadimah Logo" class="logo-img">
+    <span data-en="Ufuq Aljamal" data-ar="أفق الجمال">Ufuq Aljamal</span>
+    <span data-en="Almutaqadimah" data-ar="المتقدمة">Almutaqadimah</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#home" data-en="Home" data-ar="الرئيسية">Home</a></li>
+                <li><a href="#services" data-en="Services" data-ar="خدماتنا">Services</a></li>
+                <li><a href="#about" data-en="About Us" data-ar="من نحن">About Us</a></li>
+                <li><a href="#contact" data-en="Contact" data-ar="اتصل بنا">Contact</a></li>
+                <li>
+                    <button class="lang-toggle" onclick="toggleLanguage()" aria-label="Toggle Language">
+                        <i class="fas fa-globe"></i>
+                        <span id="lang-text">العربية</span>
+                    </button>
+                </li>
+            </ul>
+            
+            <div style="display: flex; align-items: center;">
+                <button class="lang-toggle mobile-lang" onclick="toggleLanguage()" style="display: none;" aria-label="Toggle Language">
+                    <i class="fas fa-globe"></i>
+                    <span id="lang-text-mobile">العربية</span>
+                </button>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 data-en="Elevate Your Business With Premium Digital Solutions" data-ar="طور عملك مع حلول رقمية متميزة">
+                    Elevate Your Business With <span data-en="Premium Digital Solutions" data-ar="حلول رقمية متميزة">Premium Digital Solutions</span>
+                </h1>
+                <p data-en="From cutting-edge web development to strategic digital marketing, we provide comprehensive business solutions tailored for success in Saudi Arabia and beyond." 
+                   data-ar="من تطوير الويب المتطور إلى التسويق الرقمي الاستراتيجي، نحن نقدم حلولاً شاملة للأعمال مصممة للنجاح في المملكة العربية السعودية وخارجها.">
+                    From cutting-edge web development to strategic digital marketing, we provide comprehensive business solutions tailored for success in Saudi Arabia and beyond.
+                </p>
+                
+                <div class="cta-buttons">
+                    <a href="#services" class="btn-primary" data-en="Explore Services" data-ar="استكشف الخدمات">Explore Services</a>
+                    <a href="https://wa.me/966500000000" target="_blank" class="btn-secondary" data-en="WhatsApp Us" data-ar="تواصل عبر واتساب">
+                        <i class="fab fa-whatsapp"></i> <span data-en="WhatsApp Us" data-ar="تواصل عبر واتساب">WhatsApp Us</span>
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                 
+                    <div class="stat-item">
+                        <h3>98%</h3>
+                        <p data-en="Client Satisfaction" data-ar="رضا العملاء">Client Satisfaction</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>24/7</h3>
+                        <p data-en="Support Available" data-ar="دعم متواصل">Support Available</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="floating-card">
+                    <i class="fas fa-code"></i>
+                    <h4 data-en="Web Development" data-ar="تطوير الويب">Web Development</h4>
+                    <p data-en="Modern & Responsive" data-ar="حديث ومتجاوب">Modern & Responsive</p>
+                </div>
+                <div class="floating-card">
+                    <i class="fas fa-paint-brush"></i>
+                    <h4 data-en="Graphic Design" data-ar="التصميم الجرافيكي">Graphic Design</h4>
+                    <p data-en="Creative Excellence" data-ar="التميز الإبداعي">Creative Excellence</p>
+                </div>
+                <div class="floating-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h4 data-en="App Solutions" data-ar="حلول التطبيقات">App Solutions</h4>
+                    <p data-en="iOS & Android" data-ar="آيفون وأندرويد">iOS & Android</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header fade-up">
+                <h2 data-en="Our Premium Services" data-ar="خدماتنا المميزة">Our Premium Services</h2>
+                <p data-en="Comprehensive digital and business solutions designed to accelerate your growth and establish your market presence" 
+                   data-ar="حلول رقمية وتجارية شاملة مصممة لتسريع نموك وتعزيز تواجدك في السوق">
+                   Comprehensive digital and business solutions designed to accelerate your growth and establish your market presence
+                </p>
+            </div>
+
+            <div class="services-grid">
+                 <div class="service-card fade-up">
+                    <div class="service-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3 data-en="Business Startup Support" data-ar="دعم تأسيس الأعمال">Business Startup Support</h3>
+                    <p data-en="Complete business setup assistance including company registration, legal documentation, MISA licensing, and strategic consulting in Saudi Arabia."
+   data-ar="مساعدة كاملة في إعداد الأعمال بما في ذلك تسجيل الشركات، الوثائق القانونية، تراخيص وزارة الاستثمار (MISA)، والاستشارات الاستراتيجية في المملكة العربية السعودية.">
+   Complete business setup assistance including company registration, legal documentation, MISA licensing, and strategic consulting in Saudi Arabia.
+</p>
+
+                    <div class="price-tag">
+                        <i class="fas fa-tag"></i>
+                        <span data-en="Starting from SAR 1500" data-ar="ابتداءً من 1500 ريال">Starting from SAR 1500</span>
+                    </div>
+                </div>
+                <div class="service-card fade-up">
+                    <div class="service-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3 data-en="Web Development" data-ar="تطوير الويب">Web Development</h3>
+                    <p data-en="Custom websites and web applications built with modern technologies, responsive design, and optimized performance for your business needs."
+                       data-ar="مواقع وتطبيقات ويب مخصصة مبنية بأحدث التقنيات، تصميم متجاوب، وأداء محسّن لاحتياجات عملك.">
+                       Custom websites and web applications built with modern technologies, responsive design, and optimized performance for your business needs.
+                    </p>
+                    <div class="price-tag">
+                        <i class="fas fa-tag"></i>
+                        <span data-en="Starting from SAR 500" data-ar="ابتداءً من 500 ريال">Starting from SAR 500</span>
+                    </div>
+                </div>
+
+                <div class="service-card fade-up">
+                    <div class="service-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3 data-en="Graphic Design" data-ar="التصميم الجرافيكي">Graphic Design</h3>
+                    <p data-en="Stunning visual identities, branding materials, marketing collateral, and creative designs that capture your brand essence and attract customers."
+                       data-ar="هويات بصرية مذهلة، مواد العلامة التجارية، المطبوعات التسويقية، وتصاميم إبداعية تعكس جوهر علامتك التجارية وتجذب العملاء.">
+                       Stunning visual identities, branding materials, marketing collateral, and creative designs that capture your brand essence and attract customers.
+                    </p>
+                    <div class="price-tag">
+                        <i class="fas fa-tag"></i>
+                        <span data-en="Starting from SAR 100" data-ar="ابتداءً من 100 ريال">Starting from SAR 100</span>
+                    </div>
+                </div>
+
+                <div class="service-card fade-up">
+                    <div class="service-icon">
+                        <i class="fas fa-mobile-screen"></i>
+                    </div>
+                    <h3 data-en="App Development" data-ar="تطوير التطبيقات">App Development</h3>
+                    <p data-en="Native and cross-platform mobile applications for iOS and Android, designed for optimal user experience and business functionality."
+                       data-ar="تطبيقات جوال أصلية ومتعددة المنصات لأنظمة iOS وأندرويد، مصممة لتجربة مستخدم مثالية ووظائف تجارية فعالة.">
+                       Native and cross-platform mobile applications for iOS and Android, designed for optimal user experience and business functionality.
+                    </p>
+                    <div class="price-tag">
+                        <i class="fas fa-tag"></i>
+                        <span data-en="Starting from SAR 1000" data-ar="ابتداءً من 1000 ريال">Starting from SAR 1000</span>
+                    </div>
+                </div>
+
+                <div class="service-card fade-up">
+                    <div class="service-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3 data-en="Digital Marketing" data-ar="التسويق الرقمي">Digital Marketing</h3>
+                    <p data-en="Strategic SEO, social media management, PPC campaigns, and content marketing to boost your online presence and drive conversions."
+                       data-ar="استراتيجيات SEO، إدارة وسائل التواصل الاجتماعي، حملات الدفع per click، والتسويق بالمحتوى لتعزيز تواجدك الرقمي وزيادة التحويلات.">
+                       Strategic SEO, social media management, PPC campaigns, and content marketing to boost your online presence and drive conversions.
+                    </p>
+                    <div class="price-tag">
+                        <i class="fas fa-tag"></i>
+                        <span data-en="Starting from SAR 100" data-ar="ابتداءً من 100 ريال">Starting from SAR 100</span>
+                    </div>
+                </div>
+
+               
+
+                <div class="service-card fade-up">
+                    <div class="service-icon">
+                        <i class="fas fa-kaaba"></i>
+                    </div>
+                    <h3 data-en="Flight,Hotel Booking Services" data-ar="خدمات حجز الرحلات والفنادق">Flight,Hotel Booking Services</h3>
+                    <p data-en="We assist in finding the best flight fares and hotel deals worldwide, including Makkah and Madinah. From discounted air tickets to carefully selected accommodations near the Haram, we help you secure the best options at the best prices."
+   data-ar="نساعدك في العثور على أفضل أسعار الرحلات الجوية وعروض الفنادق حول العالم، بما في ذلك مكة والمدينة. من تذاكر الطيران المخفضة إلى أماكن الإقامة المختارة بعناية بالقرب من الحرم، نساعدك على الحصول على أفضل الخيارات بأفضل الأسعار.">
+   We assist in finding the best flight fares and hotel deals worldwide, including Makkah and Madinah. From discounted air tickets to carefully selected accommodations near the Haram, we help you secure the best options at the best prices.
+</p>
+
+                    <div class="price-tag">
+                        <i class="fas fa-tag"></i>
+                        <span data-en="Starting from SAR 100" data-ar="ابتداءً من 100 ريال">Starting from SAR 100</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text fade-up">
+                    <h2 data-en="Your Trusted Partner for Digital Excellence" data-ar="شريكك الموثوق للتميز الرقمي">
+                        Your Trusted Partner For <span data-en="Digital Excellence" data-ar="التميز الرقمي">Digital Excellence</span>
+                    </h2>
+                    <p data-en="We are a leading digital solutions provider based in Saudi Arabia, dedicated to transforming businesses through innovative technology and strategic consulting. Our team of experts combines local market knowledge with global best practices."
+                       data-ar="نحن مزود رائد للحلول الرقمية مقره المملكة العربية السعودية، مكرس لتحويل الأعمال من خلال التكنولوجيا المبتكرة والاستشارات الاستراتيجية. يجمع فريق الخبراء لدينا المعرفة المحلية بالسوق مع أفضل الممارسات العالمية.">
+                       We are a leading digital solutions provider based in Saudi Arabia, dedicated to transforming businesses through innovative technology and strategic consulting. Our team of experts combines local market knowledge with global best practices.
+                    </p>
+                    <p data-en="From startup consultancy to enterprise digital transformation, we offer end-to-end solutions that drive measurable results. Our specialized hotel booking services for Makkah and Madinah demonstrate our commitment to serving the unique needs of our community."
+                       data-ar="من الاستشارات الناشئة إلى التحول الرقمي للمؤسسات، نقدم حلولاً شاملة تحقق نتائج قابلة للقياس. تظهر خدمات حجز الفنادق المتخصصة لمكة والمدينة التزامنا بخدمة الاحتياجات الفريدة لمجتمعنا.">
+                       From startup consultancy to enterprise digital transformation, we offer end-to-end solutions that drive measurable results. Our specialized hotel booking services for Makkah and Madinah demonstrate our commitment to serving the unique needs of our community.
+                    </p>
+                    
+                    <ul class="features-list">
+                        <li><i class="fas fa-check-circle"></i> <span data-en="Licensed and registered Saudi company" data-ar="شركة سعودية مرخصة ومسجلة">Licensed and registered Saudi company</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span data-en="100% client ownership support" data-ar="دعم تملك 100% للعميل">100% client ownership support</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span data-en="Multilingual support (Arabic & English)" data-ar="دعم متعدد اللغات (العربية والإنجليزية)">Multilingual support (Arabic & English)</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span data-en="24/7 technical assistance" data-ar="دعم فني على مدار الساعة">24/7 technical assistance</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span data-en="Affordable pricing starting at SAR 100" data-ar="أسعار معقولة تبدأ من 100 ريال">Affordable pricing starting at SAR 100</span></li>
+                    </ul>
+                </div>
+
+                <div class="about-image fade-up">
+                    <div class="about-image-frame">
+                        <div style="background: linear-gradient(135deg, var(--secondary-dark), var(--primary-dark)); height: 400px; border-radius: 10px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(212, 175, 55, 0.3);">
+                            <i class="fas fa-award" style="font-size: 5rem; color: var(--accent-gold); opacity: 0.9;"></i>
+                        </div>
+                    </div>
+                  
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header fade-up">
+                <h2 data-en="Get In Touch" data-ar="تواصل معنا">Get In Touch</h2>
+                <p data-en="Ready to start your project? Contact us today for a free consultation and let's discuss how we can help grow your business"
+                   data-ar="مستعد لبدء مشروعك؟ تواصل معنا اليوم للحصول على استشارة مجانية ودعنا نناقش كيف يمكننا المساعدة في نمو عملك">
+                   Ready to start your project? Contact us today for a free consultation and let's discuss how we can help grow your business
+                </p>
+            </div>
+
+            <div class="contact-content">
+                <div class="contact-info fade-up">
+                    <h3 data-en="Contact Information" data-ar="معلومات التواصل">Contact Information</h3>
+                    <p data-en="Fill out the form and our team will get back to you within 24 hours. For immediate assistance, reach us via WhatsApp or phone."
+                       data-ar="املأ النموذج وسيتواصل فريقنا معك خلال 24 ساعة. للحصول على مساعدة فورية، تواصل معنا عبر الواتساب أو الهاتف.">
+                       Fill out the form and our team will get back to you within 24 hours. For immediate assistance, reach us via WhatsApp or phone.
+                    </p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-location-dot"></i>
+                            <div>
+                                <h4 data-en="Our Location" data-ar="موقعنا">Our Location</h4>
+                                <p data-en="Riyadh, Saudi Arabia" data-ar="الرياض، المملكة العربية السعودية">Riyadh, Saudi Arabia</p>
+                                <p data-en="Available across KSA" data-ar="متاحة في جميع أنحاء المملكة">Available across KSA</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4 data-en="Phone Number" data-ar="رقم الهاتف">Phone Number</h4>
+                                <p>+966 50 000 0000</p>
+                                <p>+966 55 000 0000</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4 data-en="Email Address" data-ar="البريد الإلكتروني">Email Address</h4>
+                                <p>info@ufuqaljamal.sa</p>
+                                <p>support@ufuqaljamal.sa</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4 data-en="Working Hours" data-ar="ساعات العمل">Working Hours</h4>
+                                <p data-en="Sun - Thu: 9:00 AM - 6:00 PM" data-ar="الأحد - الخميس: 9:00 ص - 6:00 م">Sun - Thu: 9:00 AM - 6:00 PM</p>
+                                <p data-en="24/7 Emergency Support" data-ar="دعم الطوارئ على مدار الساعة">24/7 Emergency Support</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/966500000000" target="_blank" class="whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> <span data-en="Chat on WhatsApp" data-ar="دردشة على الواتساب">Chat on WhatsApp</span>
+                    </a>
+                </div>
+
+                <div class="contact-form fade-up">
+                    <form id="contactForm" action="https://formspree.io/f/xjgowvvn" method="POST">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name" data-en="Full Name *" data-ar="الاسم الكامل *">Full Name *</label>
+                                <input type="text" id="name" name="name" data-placeholder-en="Your full name" data-placeholder-ar="اسمك الكامل" placeholder="Your full name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone" data-en="Phone Number *" data-ar="رقم الجوال *">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" data-placeholder-en="+966 XX XXX XXXX" data-placeholder-ar="XXX XXX XX 966+" placeholder="+966 XX XXX XXXX" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email" data-en="Email Address *" data-ar="البريد الإلكتروني *">Email Address *</label>
+                            <input type="email" id="email" name="email" data-placeholder-en="your@email.com" data-placeholder-ar="بريدك@الإلكتروني.com" placeholder="your@email.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="service" data-en="Service Interested In *" data-ar="الخدمة المطلوبة *">Service Interested In *</label>
+                            <select id="service" name="service" required>
+                                <option value="" data-en="Select a service" data-ar="اختر خدمة">Select a service</option>
+                                <option value="Web Development" data-en="Web Development" data-ar="تطوير الويب">Web Development</option>
+                                <option value="Graphic Design" data-en="Graphic Design" data-ar="التصميم الجرافيكي">Graphic Design</option>
+                                <option value="App Development" data-en="App Development" data-ar="تطوير التطبيقات">App Development</option>
+                                <option value="Digital Marketing" data-en="Digital Marketing" data-ar="التسويق الرقمي">Digital Marketing</option>
+                                <option value="Business Startup Support" data-en="Business Startup Support" data-ar="دعم تأسيس الأعمال">Business Startup Support</option>
+                                <option value="Hotel Booking Services" data-en="Hotel Booking Services" data-ar="خدمات حجز الفنادق">Hotel Booking Services</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message" data-en="Your Message *" data-ar="رسالتك *">Your Message *</label>
+                            <textarea id="message" name="message" data-placeholder-en="Tell us about your project requirements..." data-placeholder-ar="أخبرنا عن متطلبات مشروعك..." placeholder="Tell us about your project requirements..." required></textarea>
+                        </div>
+
+                        <!-- Hidden field for Formspree to capture page language -->
+                        <input type="hidden" name="language" id="formLanguage" value="en">
+                        
+                        <button type="submit" class="submit-btn" id="submitBtn">
+                            <span class="btn-text" data-en="Send Message" data-ar="إرسال الرسالة">Send Message</span>
+                            <i class="fas fa-paper-plane"></i>
+                            <div class="spinner"></div>
+                        </button>
+
+                        <div id="successMessage" class="success-message" style="display: none;">
+                            <i class="fas fa-check-circle"></i> <span data-en="Thank you! Your message has been sent successfully. We will contact you soon." data-ar="شكراً لك! تم إرسال رسالتك بنجاح. سنتواصل معك قريباً.">Thank you! Your message has been sent successfully. We will contact you soon.</span>
+                        </div>
+                    </form>
+
+                   
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3><span data-en="Ufuq Aljamal" data-ar="أفق الجمال">Ufuq Aljamal</span> <span data-en="Almutaqadimah" data-ar="المتقدمة">Almutaqadimah</span></h3>
+                <p data-en="Your comprehensive partner for digital transformation, business consultancy, and travel services in Saudi Arabia. "
+                   data-ar="شريكك الشامل للتحول الرقمي والاستشارات التجارية وخدمات السفر في المملكة العربية السعودية.">
+                   Your comprehensive partner for digital transformation, business consultancy, and travel services in Saudi Arabia. 
+                </p>
+                <div class="social-links">
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/966500000000" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h4 data-en="Quick Links" data-ar="روابط سريعة">Quick Links</h4>
+                <ul>
+                    <li><a href="#home" data-en="Home" data-ar="الرئيسية">Home</a></li>
+                    <li><a href="#services" data-en="Services" data-ar="خدماتنا">Services</a></li>
+                    <li><a href="#about" data-en="About Us" data-ar="من نحن">About Us</a></li>
+                    <li><a href="#contact" data-en="Contact" data-ar="اتصل بنا">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4 data-en="Services" data-ar="الخدمات">Services</h4>
+                <ul>
+                    <li><a href="#" data-en="Web Development" data-ar="تطوير الويب">Web Development</a></li>
+                    <li><a href="#" data-en="Graphic Design" data-ar="التصميم الجرافيكي">Graphic Design</a></li>
+                    <li><a href="#" data-en="App Development" data-ar="تطوير التطبيقات">App Development</a></li>
+                    <li><a href="#" data-en="Digital Marketing" data-ar="التسويق الرقمي">Digital Marketing</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4 data-en="Support" data-ar="الدعم">Support</h4>
+                <ul>
+                    <li><a href="#" data-en="Business Startup" data-ar="تأسيس الأعمال">Business Startup</a></li>
+                    <li><a href="#" data-en="Hotel Booking" data-ar="حجز الفنادق">Hotel Booking</a></li>
+                    <li><a href="#" data-en="Privacy Policy" data-ar="سياسة الخصوصية">Privacy Policy</a></li>
+                    <li><a href="#" data-en="Terms of Service" data-ar="شروط الخدمة">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 <span data-en="Ufuq Aljamal Almutaqadimah" data-ar="أفق الجمال المتقدمة">Ufuq Aljamal Almutaqadimah</span>. <span data-en="All rights reserved" data-ar="جميع الحقوق محفوظة">All rights reserved</span>.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Language Management
+        let currentLang = 'en';
+        
+        const translations = {
+            en: {
+                dir: 'ltr',
+                lang: 'en',
+                switchText: 'العربية'
+            },
+            ar: {
+                dir: 'rtl',
+                lang: 'ar',
+                switchText: 'English'
+            }
+        };
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            updateLanguage();
+        }
+
+        function updateLanguage() {
+            const html = document.documentElement;
+            const langData = translations[currentLang];
+            
+            // Update direction and lang attribute
+            html.dir = langData.dir;
+            html.lang = langData.lang;
+            
+            // Update hidden form field
+            const formLang = document.getElementById('formLanguage');
+            if (formLang) formLang.value = currentLang;
+            
+            // Update all elements with data-en and data-ar attributes
+            const elements = document.querySelectorAll('[data-en][data-ar]');
+            elements.forEach(el => {
+                el.style.opacity = '0';
+                setTimeout(() => {
+                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                        el.placeholder = el.getAttribute(`data-placeholder-${currentLang}`) || el.getAttribute(`data-${currentLang}`);
+                    } else {
+                        el.textContent = el.getAttribute(`data-${currentLang}`);
+                    }
+                    el.style.opacity = '1';
+                }, 200);
+            });
+            
+            // Update language switcher text
+            const langText = document.getElementById('lang-text');
+            const langTextMobile = document.getElementById('lang-text-mobile');
+            if (langText) langText.textContent = langData.switchText;
+            if (langTextMobile) langTextMobile.textContent = langData.switchText;
+            
+            // Handle select options
+            const select = document.getElementById('service');
+            if (select) {
+                const currentValue = select.value;
+                const options = select.querySelectorAll('option');
+                options.forEach(option => {
+                    if (option.value) {
+                        option.textContent = option.getAttribute(`data-${currentLang}`);
+                    } else {
+                        option.textContent = option.getAttribute(`data-${currentLang}`);
+                    }
+                });
+                select.value = currentValue;
+            }
+            
+            // Store preference
+            localStorage.setItem('preferred-lang', currentLang);
+        }
+
+        // Check for saved preference
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('preferred-lang');
+            if (savedLang && savedLang !== currentLang) {
+                currentLang = savedLang;
+                updateLanguage();
+            }
+            
+            // Setup form handling
+            setupFormHandling();
+        });
+
+        // Form Handling with Formspree
+        function setupFormHandling() {
+            const form = document.getElementById('contactForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const successMsg = document.getElementById('successMessage');
+            
+            if (form) {
+                form.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    // Show loading state
+                    submitBtn.classList.add('loading');
+                    submitBtn.disabled = true;
+                    
+                    const formData = new FormData(form);
+                    
+                    try {
+                        const response = await fetch(form.action, {
+                            method: 'POST',
+                            body: formData,
+                            headers: {
+                                'Accept': 'application/json'
+                            }
+                        });
+                        
+                        if (response.ok) {
+                            // Show success message
+                            form.reset();
+                            successMsg.style.display = 'block';
+                            successMsg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                            
+                            // Hide success message after 5 seconds
+                            setTimeout(() => {
+                                successMsg.style.display = 'none';
+                            }, 5000);
+                        } else {
+                            throw new Error('Form submission failed');
+                        }
+                    } catch (error) {
+                        alert(currentLang === 'en' ? 
+                            'There was a problem sending your message. Please try again or contact us directly via WhatsApp.' : 
+                            'حدثت مشكلة في إرسال رسالتك. يرجى المحاولة مرة أخرى أو التواصل معنا مباشرة عبر الواتساب.');
+                    } finally {
+                        submitBtn.classList.remove('loading');
+                        submitBtn.disabled = false;
+                    }
+                });
+            }
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(15, 27, 61, 0.99)';
+                navbar.style.boxShadow = '0 4px 20px rgba(0,0,0,0.2)';
+            } else {
+                navbar.style.background = 'rgba(15, 27, 61, 0.98)';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Mobile menu
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+        
+        if (mobileMenu) {
+            mobileMenu.addEventListener('click', () => {
+                const isActive = navLinks.style.display === 'flex';
+                navLinks.style.display = isActive ? 'none' : 'flex';
+                
+                if (!isActive) {
+                    navLinks.style.position = 'absolute';
+                    navLinks.style.top = '100%';
+                    navLinks.style.left = '0';
+                    navLinks.style.right = '0';
+                    navLinks.style.background = 'var(--primary-dark)';
+                    navLinks.style.flexDirection = 'column';
+                    navLinks.style.padding = '2rem';
+                    navLinks.style.gap = '1.5rem';
+                    navLinks.style.borderTop = '1px solid var(--border-color)';
+                    navLinks.style.boxShadow = '0 10px 30px rgba(0,0,0,0.3)';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
